@@ -1,0 +1,109 @@
+.app-shell {
+  position: relative;
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.1), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.1), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.92));
+}
+
+.app-main {
+  position: relative;
+}
+
+.site-nav {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+.site-nav__inner {
+  position: relative;
+}
+
+.site-brand {
+  color: var(--color-primary);
+  letter-spacing: -0.04em;
+  text-shadow: 0 10px 30px rgba(15, 118, 110, 0.12);
+}
+
+.site-nav__toggle {
+  color: var(--color-primary);
+}
+
+.site-nav__menu {
+  align-items: center;
+}
+
+.site-nav__link {
+  color: var(--color-text);
+  position: relative;
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.45rem;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-nav__link--danger {
+  color: #dc2626;
+}
+
+.site-nav__link--danger::after {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.site-footer {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(15, 118, 110, 0.92));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent),
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.24), transparent 28%);
+  pointer-events: none;
+}
+
+.site-footer__eyebrow,
+.site-footer__text {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer__eyebrow {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.site-footer__text {
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .site-nav__menu {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(22px);
+    border-left: 1px solid rgba(148, 163, 184, 0.16);
+  }
+}

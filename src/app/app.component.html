@@ -1,0 +1,131 @@
+<app-loader></app-loader>
+<app-toast></app-toast>
+
+<div class="app-shell min-h-screen flex flex-col">
+  <!-- Navigation -->
+  <nav
+    class="site-nav fixed top-0 w-full z-[1000] transition-transform duration-500"
+  >
+    <div
+      class="site-nav__inner max-w-[1400px] mx-auto px-6 md:px-8 py-3 sm:py-4 flex justify-between items-center"
+    >
+      <div
+        class="site-brand font-display text-3xl font-semibold tracking-tight"
+      >
+        AJS Deluxe
+      </div>
+
+      <button
+        class="site-nav__toggle lg:hidden bg-transparent border-none cursor-pointer text-sm font-semibold uppercase tracking-wider z-[1001]"
+        (click)="toggleMenu()"
+      >
+        {{ isMenuOpen ? "Close" : "Menu" }}
+      </button>
+
+      <ul
+        class="site-nav__menu flex gap-8 list-none transition-all duration-300"
+        [ngClass]="
+          isMenuOpen
+            ? 'fixed top-0 right-0 h-screen w-full max-w-[320px] flex-col p-24 shadow-2xl z-[1000]'
+            : 'hidden lg:flex'
+        "
+      >
+        <li>
+          <a
+            href="#home"
+            (click)="closeMenu()"
+            class="site-nav__link no-underline text-sm font-normal transition-colors"
+            >Home</a
+          >
+        </li>
+        <!-- <li><a href="#amenities" (click)="closeMenu()" class="no-underline text-gray-800 text-sm font-normal transition-colors hover:text-primary">Amenities</a></li>
+                <li><a href="#rooms" (click)="closeMenu()" class="no-underline text-gray-800 text-sm font-normal transition-colors hover:text-primary">Rooms</a></li>
+                <li><a href="#location" (click)="closeMenu()" class="no-underline text-gray-800 text-sm font-normal transition-colors hover:text-primary">Location</a></li>
+                <li><a routerLink="/" fragment="contact" (click)="closeMenu()" class="no-underline text-gray-800 text-sm font-normal transition-colors hover:text-primary">Contact</a></li> -->
+        <li>
+          <a
+            routerLink="/booking"
+            routerLinkActive="text-primary font-semibold"
+            (click)="closeMenu()"
+            class="site-nav__link no-underline text-sm font-normal transition-colors"
+            >Book Now</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/food-menu"
+            routerLinkActive="text-primary font-semibold"
+            (click)="closeMenu()"
+            class="site-nav__link no-underline text-sm font-normal transition-colors"
+            >Food Menu</a
+          >
+        </li>
+        <li *ngIf="isLoggedIn">
+          <a
+            routerLink="/dashboard"
+            routerLinkActive="text-primary font-semibold"
+            (click)="closeMenu()"
+            class="site-nav__link no-underline text-sm font-normal transition-colors"
+            >Dashboard</a
+          >
+        </li>
+        <li *ngIf="isLoggedIn">
+          <a
+            routerLink="/profile"
+            routerLinkActive="text-primary font-semibold"
+            (click)="closeMenu()"
+            class="site-nav__link no-underline text-sm font-normal transition-colors"
+            >Profile</a
+          >
+        </li>
+        <li *ngIf="!isLoggedIn">
+          <a
+            routerLink="/login"
+            routerLinkActive="text-primary font-semibold"
+            (click)="closeMenu()"
+            class="site-nav__link no-underline text-sm font-normal transition-colors"
+            >Login</a
+          >
+        </li>
+        <li *ngIf="isLoggedIn">
+          <a
+            (click)="logoutAndClose()"
+            class="site-nav__link site-nav__link--danger cursor-pointer font-medium transition-colors"
+            >Logout</a
+          >
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="app-main flex-1 pt-16 md:pt-20">
+    <ng-container *ngIf="isHomePage(); else routedView">
+      <app-hero></app-hero>
+      <app-amenities></app-amenities>
+      <app-safety></app-safety>
+      <app-rooms></app-rooms>
+      <app-location></app-location>
+      <app-contact></app-contact>
+      <app-user-list id="user-list"></app-user-list>
+    </ng-container>
+
+    <ng-template #routedView>
+      <router-outlet></router-outlet>
+    </ng-template>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer py-12 mt-auto">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8 text-center">
+      <p
+        class="site-footer__eyebrow text-[10px] font-bold uppercase tracking-[0.35em] mb-4"
+      >
+        Safe Stay. Clear Management.
+      </p>
+      <p class="site-footer__text text-sm md:text-base">
+        &copy; 2026 AJS Deluxe For Women. All rights reserved. | Providing safe,
+        comfortable accommodation for working women in Hyderabad.
+      </p>
+    </div>
+  </footer>
+</div>
